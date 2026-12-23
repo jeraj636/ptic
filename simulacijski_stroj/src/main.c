@@ -44,4 +44,7 @@ int main(void)
     zemljevid_izpis_terminal(zemljevid, asci_prikaz);
 
     printf("Konec programa 😵\n");
+
+    // Čiščenje za sabo
+    zemljevid_unici(zemljevid); // 🗺️
 }

@@ -121,6 +121,7 @@ int zemljevid_generiraj(Zemljevid *zemljevid, int seme, Zemljevid_opisovalec zem
 }
 const char *internal_tip_v_asci(Tip_povrsja tip, const Zemljevid_prikaz *zemljevid_prikaz)
 {
+    // Gre čes vsak tip, in ko najde pravega vrne znak, ki mu pripada
     for (int i = 0; i < ZEMLJEVID_STEVILO_TIPOV; i++)
     {
         if (i == (int)tip)
@@ -132,17 +133,19 @@ const char *internal_tip_v_asci(Tip_povrsja tip, const Zemljevid_prikaz *zemljev
 }
 int zemljevid_izpis_terminal(const Zemljevid *zemljevid, Zemljevid_prikaz zemljevid_prikaz)
 {
+    // Preverjanje ali je zmeljevid priseten 🎄
     if (zemljevid == NULL || zemljevid->vsebina == NULL)
         return -1;
+
+    // Izpis vsakega elementa
     for (int i = 0; i < zemljevid->visina; i++)
     {
         for (int j = 0; j < zemljevid->sirina; j++)
         {
 
             const char *s = internal_tip_v_asci(zemljevid->vsebina[i * zemljevid->sirina + j], &zemljevid_prikaz);
-            if (0 == strcmp(s, "\0")) // Ni tipa al neki se je zataknilo
+            if (0 == strcmp(s, "\0")) // Ni tipa al neki se je zataknilo :🥹
             {
-                printf("TU\n");
                 return -1;
             }
             printf("%s", s);
@@ -154,8 +157,9 @@ int zemljevid_izpis_terminal(const Zemljevid *zemljevid, Zemljevid_prikaz zemlje
 
 int zemljevid_unici(Zemljevid *zemljevid)
 {
-    if (zemljevid == NULL)
+    if (zemljevid == NULL) // Lahko da je že NULL oz da je nekaj napak
         return -1;
+
     if (zemljevid->vsebina != NULL) // 🗑️ ciscenje vsebine
         free(zemljevid->vsebina);
     free(zemljevid); // 🗑️ ciscenje zewmljevida
