@@ -1,6 +1,47 @@
 #include <stdio.h>
 
-int main(int argc, char *argv[])
+#include "zemljevid.h"
+
+int main(void)
 {
-    printf("Pozdravljen svet!\n");
+    printf("Pozdravljen svet! 🖕\n");
+
+    // Ustvarjanje zemljevida 🗺️
+
+    // Opisovalec
+    Zemljevid_opisovalec opisovalec = {
+        .intervali = {
+            {0.0f, 0.25f},  // 💧
+            {0.25f, 0.65f}, // ⏳
+            {0.65f, 0.84f}, // 🌿
+            {0.84f, 0.9f},  // 🏠
+            {0.9f, 1.0f},   // 🚫
+        }};
+
+    // ASCI prikaz
+    Zemljevid_prikaz asci_prikaz = {
+        .znaki = {
+            "~",
+            ".",
+            ";",
+            "#",
+            "X"}};
+
+    Zemljevid *zemljevid = zemljevid_inicializiraj(60, 50);
+
+    if (zemljevid == NULL)
+    {
+        printf("Napaka pri inicializaciji zemljevida\n");
+        return 0;
+    }
+
+    if (-1 == zemljevid_generiraj(zemljevid, 100, opisovalec))
+    {
+        printf("Napaka pri generiranju zemljevida\n");
+        return 0;
+    }
+
+    zemljevid_izpis_terminal(zemljevid, asci_prikaz);
+
+    printf("Konec programa 😵\n");
 }
