@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
+
 Zemljevid *zemljevid_inicializiraj(int sirina, int visina, float uporabna_sirina, float uporabna_visina)
 {
     // alokacija vsebine

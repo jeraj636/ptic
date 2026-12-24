@@ -5,6 +5,47 @@
 
 #include "vec2.h"
 
+/*
+###### EXAMPEL ######
+* Ustvarjanje zemljevida 🗺️
+
+    * Opisovalec
+    Zemljevid_opisovalec opisovalec = {
+        .intervali = {
+            {0.0f, 0.25f},  // 💧
+            {0.25f, 0.65f}, // ⏳
+            {0.65f, 0.84f}, // 🌿
+            {0.84f, 0.9f},  // 🏠
+            {0.9f, 1.0f},   // 🚫
+        }};
+
+    * ASCI prikaz
+    Zemljevid_prikaz asci_prikaz = {
+        .znaki = {
+            "~",
+            ".",
+            ";",
+            "#",
+            "X"}};
+
+    Zemljevid *zemljevid = zemljevid_inicializiraj(60, 50, 100.0, 100.0);
+
+    if (zemljevid == NULL)
+    {
+        printf("Napaka pri inicializaciji zemljevida\n");
+        return 0;
+    }
+
+    if (-1 == zemljevid_generiraj(zemljevid, 100, opisovalec))
+    {
+        printf("Napaka pri generiranju zemljevida\n");
+        return 0;
+    }
+
+    zemljevid_izpis_terminal(zemljevid, asci_prikaz);
+
+*/
+
 typedef enum Tip_povrsja
 {
     ZEMLJEVID_TIP_NAPAKA = -1,
@@ -18,9 +59,9 @@ typedef enum Tip_povrsja
 } Tip_povrsja;
 
 /*
-* sirina - širina polja
-* višina - višina polja
-* vsebina - polje Tip_povrsja vrednosti
+@param sirina širina polja
+@param višina višina polja
+@param vsebina polje Tip_povrsja vrednosti
 
 */
 typedef struct Zemljevid
@@ -59,19 +100,19 @@ typedef struct Zemljevid_opisovalec
 
 /*
 * Ustvari strukturo Zemljevid, nastavi podatke v njej
-? sirina - velikost polja vzdolž X osi
-? visina - velikost polja vzdolž Y osi
-? uporabna_sirina - za prostorsko preslikavo vzdolž X osi
-? uporabna_visina - za prostorsko preslikavo vzdolž Y osi
+@param sirina - velikost polja vzdolž X osi
+@param visina - velikost polja vzdolž Y osi
+@param uporabna_sirina - za prostorsko preslikavo vzdolž X osi
+@param uporabna_visina - za prostorsko preslikavo vzdolž Y osi
 ! vrne NULL, ko inicializacija ni možna
 */
 Zemljevid *zemljevid_inicializiraj(int sirina, int visina, float uporabna_sirina, float uporabna_visina);
 
 /*
 * Z uporabo proceduralnega generiranja in glede na opisovalec terena zapolni Zemljevid.vsebina z ASCI znaki
-? zemljevid - zemljevid, kateremu želimo nastaviti vsebino
-? seme - seme za srand funkcijo
-? opisovalec_terena - struktura v kateri so podatki o terenu
+@param zemljevid - zemljevid, kateremu želimo nastaviti vsebino
+@param seme - seme za srand funkcijo
+@param opisovalec_terena - struktura v kateri so podatki o terenu
 ! vrne -1, ko se nekaj zatakne
 */
 
@@ -96,8 +137,8 @@ int zemljevid_unici(Zemljevid *zemljevid);
 
 /*
  * Glede na pozicijo vrne tip površja
-? zemljevid - zemljevd, s katerega beremo
-? pozicijo - (uporabna) pozicija
+@param zemljevid - zemljevd, s katerega beremo
+@param pozicijo - (uporabna) pozicija
 ! vrne ZEMLJEVID_TIP_NAPAKA, ko je izven območja
 */
 Tip_povrsja at(const Zemljevid *zemljevid, vec2 pozicija);

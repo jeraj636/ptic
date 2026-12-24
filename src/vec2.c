@@ -2,8 +2,9 @@
 
 vec2 inicializiraj(float x, float y)
 {
-    vec2 out;
-    out.x = x;
-    out.y = y;
+    vec2 out = {
+        .x = x,
+        .y = y};
+
     return out;
 }
