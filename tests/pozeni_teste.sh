@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 for test in $@
 do
-    printf "  🐇 %-20s" $(basename ${test})
+    printf "  🐇 %-40s" $(basename ${test})
     if output=$($test 2>&1)
     then 
     echo "👉  ✔️"

@@ -27,7 +27,7 @@ int main(void)
             "#",
             "X"}};
 
-    Zemljevid *zemljevid = zemljevid_inicializiraj(60, 50);
+    Zemljevid *zemljevid = zemljevid_inicializiraj(60, 50, 100.0, 100.0);
 
     if (zemljevid == NULL)
     {

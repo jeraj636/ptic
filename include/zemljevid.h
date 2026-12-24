@@ -3,6 +3,8 @@
 
 #include <stdlib.h>
 
+#include "vec2.h"
+
 typedef enum Tip_povrsja
 {
     ZEMLJEVID_TIP_NAPAKA = -1,
@@ -25,6 +27,8 @@ typedef struct Zemljevid
 {
     int sirina;
     int visina;
+    float uporabna_sirina;
+    float uporabna_visina;
     Tip_povrsja *vsebina;
 } Zemljevid;
 
@@ -57,9 +61,11 @@ typedef struct Zemljevid_opisovalec
 * Ustvari strukturo Zemljevid, nastavi podatke v njej
 ? sirina - velikost polja vzdolž X osi
 ? visina - velikost polja vzdolž Y osi
+? uporabna_sirina - za prostorsko preslikavo vzdolž X osi
+? uporabna_visina - za prostorsko preslikavo vzdolž Y osi
 ! vrne NULL, ko inicializacija ni možna
 */
-Zemljevid *zemljevid_inicializiraj(int sirina, int visina);
+Zemljevid *zemljevid_inicializiraj(int sirina, int visina, float uporabna_sirina, float uporabna_visina);
 
 /*
 * Z uporabo proceduralnega generiranja in glede na opisovalec terena zapolni Zemljevid.vsebina z ASCI znaki
@@ -87,5 +93,13 @@ int zemljevid_izpis_terminal(const Zemljevid *zemljevid, Zemljevid_prikaz zemlje
 ! vrne -1, ko se nekaj zatakne
 */
 int zemljevid_unici(Zemljevid *zemljevid);
+
+/*
+ * Glede na pozicijo vrne tip površja
+? zemljevid - zemljevd, s katerega beremo
+? pozicijo - (uporabna) pozicija
+! vrne ZEMLJEVID_TIP_NAPAKA, ko je izven območja
+*/
+Tip_povrsja at(const Zemljevid *zemljevid, vec2 pozicija);
 
 #endif

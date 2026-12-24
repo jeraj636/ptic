@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
-Zemljevid *zemljevid_inicializiraj(int sirina, int visina)
+Zemljevid *zemljevid_inicializiraj(int sirina, int visina, float uporabna_sirina, float uporabna_visina)
 {
     // alokacija vsebine
     Zemljevid *zemljevid = (Zemljevid *)malloc(sizeof(Zemljevid));
@@ -21,6 +21,8 @@ Zemljevid *zemljevid_inicializiraj(int sirina, int visina)
     }
     zemljevid->sirina = sirina;
     zemljevid->visina = visina;
+    zemljevid->uporabna_sirina = uporabna_sirina;
+    zemljevid->uporabna_visina = uporabna_visina;
 
     return zemljevid;
 }
@@ -164,4 +166,17 @@ int zemljevid_unici(Zemljevid *zemljevid)
         free(zemljevid->vsebina);
     free(zemljevid); // 🗑️ ciscenje zewmljevida
     return 0;
+}
+
+Tip_povrsja at(const Zemljevid *zemljevid, vec2 pozicija)
+{
+    if (pozicija.x < 0 || pozicija.y < 0 || pozicija.x > zemljevid->uporabna_sirina || pozicija.y > zemljevid->uporabna_visina)
+        return ZEMLJEVID_TIP_NAPAKA;
+
+    // Moramo dobiti preslikavo uporabna pozicija > pozicija (grid) 🤔
+    // * linearna interpolacija al neki
+    int x = zemljevid->sirina * (int)(pozicija.x / zemljevid->uporabna_sirina);
+    int y = zemljevid->visina * (int)(pozicija.y / zemljevid->uporabna_visina);
+
+    return zemljevid->vsebina[y * zemljevid->sirina + x];
 }
