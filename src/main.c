@@ -1,6 +1,7 @@
 #include <stdio.h>
 
 #include "zemljevid.h"
+#include "nevronska_mreza.h"
 
 int main(void)
 {
@@ -45,6 +46,14 @@ int main(void)
 
     printf("Konec programa 😵\n");
 
+    // Nevronska mreža
+    unsigned int opisovalec_nm[] = {1, 2, 3};
+    Nevronska_mreza *nevronska_mreza = nevronska_mreza_inicializiraj(opisovalec_nm, 3);
+    if (nevronska_mreza == NULL)
+    {
+        printf("Napaka pri inicializaciji nevronske mreze\n");
+        return 0;
+    }
     // Čiščenje za sabo
     zemljevid_unici(zemljevid); // 🗺️
 }
