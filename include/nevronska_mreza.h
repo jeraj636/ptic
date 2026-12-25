@@ -14,6 +14,8 @@ typedef struct Nevron
     float vr;
     size_t st_utezi;
     float *utezi;
+    float *prejsnji_delta;
+    float gradient;
 } Nevron;
 
 typedef struct Plast
@@ -26,6 +28,8 @@ typedef struct Nevronska_mreza
 {
     size_t st_plasti;
     Plast *plasti;
+    float eta;
+    float alfa;
 } Nevronska_mreza;
 
 /*
@@ -33,7 +37,7 @@ typedef struct Nevronska_mreza
 @param nevronska_mreza_opisovalec unsigned int seznam, kjer število predstavlja št nevronov na posamezni plasti
 @param n število plasti
  */
-Nevronska_mreza *nevronska_mreza_inicializiraj(const unsigned int *nevronska_mreza_opisovalec, unsigned int n);
+Nevronska_mreza *nevronska_mreza_inicializiraj(const unsigned int *nevronska_mreza_opisovalec, unsigned int n, float eta, float alfa);
 
 /*
  * 🆓 Sprosti pomnilnik
@@ -52,8 +56,7 @@ int nevronska_mreza_unici(Nevronska_mreza *nevronska_mreza);
 int nevronska_mreza_pozeni(const float *vhodi, unsigned int n, Nevronska_mreza *mreza, Nevronska_mreza_izhod *izhod);
 
 // TODO
-int nevronska_mreza_vzvratna_propaganda();
-
+int nevronska_mreza_vzvratna_propaganda(Nevronska_mreza *nevronska_mreza, const Nevronska_mreza_izhod pricakovan_izhod);
 // Nevronska_mreza_izhod
 Nevronska_mreza_izhod nevronska_mreza_izhod_inicializiraj(const Nevronska_mreza *nevronska_mreza);
 
