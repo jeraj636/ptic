@@ -124,7 +124,8 @@ Nevronska_mreza *nevronska_mreza_inicializiraj(const unsigned int *nevronska_mre
                 // Nastavlanje uteži nevtronov na neki random
                 for (size_t k = 0; k < nova->plasti[i].nevroni[j].st_utezi; k++)
                 {
-                    nova->plasti[i].nevroni[j].utezi[k] = rand() / (float)RAND_MAX; // [0 , 1]
+                    // nova->plasti[i].nevroni[j].utezi[k] = rand() / (float)RAND_MAX; // [0 , 1]
+                    nova->plasti[i].nevroni[j].utezi[k] = 2.0 * rand() / ((float)RAND_MAX + 1.0) - 1;
                 }
             }
             else
