@@ -12,6 +12,8 @@ void test_nevronska_mreza(void)
     Nevronska_mreza *nevronska_mreza = nevronska_mreza_inicializiraj(opisovalec_nm, 4, eta, alfa);
     if (nevronska_mreza == NULL)
         assert(0);
+
+    nevronska_mreza_unici(nevronska_mreza);
 }
 
 int main(void)

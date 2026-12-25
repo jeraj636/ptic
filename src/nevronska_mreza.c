@@ -103,11 +103,13 @@ Nevronska_mreza *nevronska_mreza_inicializiraj(const unsigned int *nevronska_mre
                 {
                     free(nova->plasti[i].nevroni[j].utezi);
                     free(nova->plasti[i].nevroni[j].prejsnji_delta);
+                    /*
                     for (size_t m = j; m < nova->plasti[i].st_nevronov; m++)
                     {
                         nova->plasti[i].nevroni[m].utezi = NULL;
                         nova->plasti[i].nevroni[m].prejsnji_delta = NULL;
                     }
+                    */
                     for (size_t k = 0; k <= i; k++)
                     {
                         unici_plast(&nova->plasti[k]);
@@ -131,6 +133,7 @@ Nevronska_mreza *nevronska_mreza_inicializiraj(const unsigned int *nevronska_mre
             else
             {
                 nova->plasti[i].nevroni[j].utezi = NULL;
+                nova->plasti[i].nevroni[j].prejsnji_delta = NULL;
             }
         }
     }
@@ -268,6 +271,27 @@ int nevronska_mreza_vzvratna_propaganda(Nevronska_mreza *nevronska_mreza, const 
             }
         }
     }
+
+    return 0;
+}
+
+#include <stdio.h>
+int nevronska_mreza_unici(Nevronska_mreza *nevronska_mreza)
+{
+    printf("TU %i\n", 1);
+    if (nevronska_mreza == NULL)
+        return -1;
+
+    for (size_t i = 0; i < nevronska_mreza->st_plasti; i++)
+    {
+        for (size_t j = 0; j < nevronska_mreza->plasti[i].st_nevronov; j++)
+        {
+            free(nevronska_mreza->plasti[i].nevroni[j].utezi);
+            free(nevronska_mreza->plasti[i].nevroni[j].prejsnji_delta);
+        }
+        free(nevronska_mreza->plasti[i].nevroni);
+    }
+    free(nevronska_mreza->plasti);
 
     return 0;
 }

@@ -50,6 +50,9 @@ void test_nevronska_mreza(void)
         nevronska_mreza_pozeni(vhodi, 2, nevronska_mreza, &izhod);
         assert(roundf(izhod.izhodi[0]) == r);
     }
+    nevronska_mreza_izhod_unici(&privakovan_izhod);
+    nevronska_mreza_izhod_unici(&izhod);
+    nevronska_mreza_unici(nevronska_mreza);
 }
 
 int main(void)
