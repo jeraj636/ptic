@@ -1,7 +1,7 @@
 
 CC := gcc
 
-C_DEFAULT_FLAGS := -MMD -MP -Wall -Wextra -Wpedantic -std=c11
+C_DEFAULT_FLAGS := -MMD -MP -Wall -Wextra -Wpedantic -lm -std=c11
 
 TARGET_EXEC := simulacijski_stroj
 
