@@ -17,6 +17,7 @@ void test_nevronska_mreza(void)
     if (izhod.st_izhodov != 1) // Ker nima bias
         assert(0);
 
+    // 🆓
     nevronska_mreza_izhod_unici(&izhod);
     nevronska_mreza_unici(nevronska_mreza);
 }

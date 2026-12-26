@@ -6,45 +6,52 @@
 #include "vec2.h"
 
 /*
-###### EXAMPEL ######
-* Ustvarjanje zemljevida 🗺️
+ * ============================================================
+ * PRIMER(i) UPORABE 🗺️
+ * ============================================================
+ */
 
-    * Opisovalec
-    Zemljevid_opisovalec opisovalec = {
-        .intervali = {
-            {0.0f, 0.25f},  // 💧
-            {0.25f, 0.65f}, // ⏳
-            {0.65f, 0.84f}, // 🌿
-            {0.84f, 0.9f},  // 🏠
-            {0.9f, 1.0f},   // 🚫
-        }};
+// * Osnovna uporaba
+#if 0
 
-    * ASCI prikaz
-    Zemljevid_prikaz asci_prikaz = {
-        .znaki = {
-            "~",
-            ".",
-            ";",
-            "#",
-            "X"}};
+// *Ustvarjanje zemljevida 🗺️
 
-    Zemljevid *zemljevid = zemljevid_inicializiraj(60, 50, 100.0, 100.0);
+// *Opisovalec
+Zemljevid_opisovalec opisovalec = {
+    .intervali = {
+        {0.0f, 0.25f},  // 💧
+        {0.25f, 0.65f}, // ⏳
+        {0.65f, 0.84f}, // 🌿
+        {0.84f, 0.9f},  // 🏠
+        {0.9f, 1.0f},   // 🚫
+    }};
 
-    if (zemljevid == NULL)
-    {
-        printf("Napaka pri inicializaciji zemljevida\n");
-        return 0;
-    }
+// *ASCI prikaz
+Zemljevid_prikaz asci_prikaz = {
+    .znaki = {
+        "~",
+        ".",
+        ";",
+        "#",
+        "X"}};
 
-    if (-1 == zemljevid_generiraj(zemljevid, 100, opisovalec))
-    {
-        printf("Napaka pri generiranju zemljevida\n");
-        return 0;
-    }
+Zemljevid *zemljevid = zemljevid_inicializiraj(60, 50, 100.0, 100.0);
 
-    zemljevid_izpis_terminal(zemljevid, asci_prikaz);
+if (zemljevid == NULL) // Preverjanje uspešnosti inicializacije
+{
+    printf("Napaka pri inicializaciji zemljevida\n");
+    return 0;
+}
 
-*/
+if (-1 == zemljevid_generiraj(zemljevid, 100, opisovalec))
+{
+    printf("Napaka pri generiranju zemljevida\n");
+    return 0;
+}
+
+zemljevid_izpis_terminal(zemljevid, asci_prikaz);
+
+#endif
 
 typedef enum Tip_povrsja
 {
@@ -119,7 +126,7 @@ Zemljevid *zemljevid_inicializiraj(int sirina, int visina, float uporabna_sirina
 int zemljevid_generiraj(Zemljevid *zemljevid, int seme, Zemljevid_opisovalec zemljevid_opisovalec);
 
 /*
-! TODO
+TODO
 */
 int zemljevid_naredi_teksturo();
 

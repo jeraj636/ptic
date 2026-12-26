@@ -2,8 +2,11 @@
 
 #include <stdlib.h>
 #include <math.h>
+#include <stdio.h>
+#include <string.h>
 
 // **************** Prenosne funkcije ****************
+
 float prenosna_funkcija(float x)
 {
     return tanh(x);
@@ -15,6 +18,7 @@ float prenosna_funkcija_odvod(float x)
 }
 
 // **************** free nevron & plast ****************
+
 void unici_nevron(Nevron *n)
 {
     if (n == NULL)
@@ -42,6 +46,7 @@ void unici_plast(Plast *p)
 }
 
 // **************** Nevronska mreža ****************
+
 Nevronska_mreza *nevronska_mreza_inicializiraj(const unsigned int *nevronska_mreza_opisovalec, unsigned int n, float eta, float alfa)
 {
     if (nevronska_mreza_opisovalec == NULL || n == 0)
@@ -139,6 +144,7 @@ Nevronska_mreza *nevronska_mreza_inicializiraj(const unsigned int *nevronska_mre
     }
     return nova;
 }
+
 int nevronska_mreza_pozeni(const float *vhodi, unsigned int n, Nevronska_mreza *mreza, Nevronska_mreza_izhod *izhod)
 {
     if (vhodi == NULL || n == 0 || mreza == NULL || izhod == NULL || izhod->izhodi == NULL || izhod->st_izhodov == 0)
@@ -189,8 +195,6 @@ int nevronska_mreza_pozeni(const float *vhodi, unsigned int n, Nevronska_mreza *
     }
     return 0;
 }
-
-// Pomozne funkcije za vzvratno propagando
 
 int nevronska_mreza_vzvratna_propaganda(Nevronska_mreza *nevronska_mreza, const Nevronska_mreza_izhod pricakovan_izhod)
 {
@@ -275,28 +279,221 @@ int nevronska_mreza_vzvratna_propaganda(Nevronska_mreza *nevronska_mreza, const 
     return 0;
 }
 
-#include <stdio.h>
 int nevronska_mreza_unici(Nevronska_mreza *nevronska_mreza)
 {
-    printf("TU %i\n", 1);
     if (nevronska_mreza == NULL)
         return -1;
 
+    // Za vsako plast
+    if (nevronska_mreza->plasti != NULL)
+        for (size_t i = 0; i < nevronska_mreza->st_plasti; i++)
+        {
+            // Za vsak nevron
+            if (nevronska_mreza->plasti[i].nevroni != NULL)
+                for (size_t j = 0; j < nevronska_mreza->plasti[i].st_nevronov; j++)
+                {
+                    // Spostimo polja, ki jih ima nevron 🆓
+                    free(nevronska_mreza->plasti[i].nevroni[j].utezi);
+                    free(nevronska_mreza->plasti[i].nevroni[j].prejsnji_delta);
+                }
+            // Spostimo polje nevronov 🆓
+            free(nevronska_mreza->plasti[i].nevroni);
+        }
+    // Spostimo polje plasti 🆓
+    free(nevronska_mreza->plasti);
+    // Spostimo mevronsko mrezo 🆓
+    free(nevronska_mreza);
+    return 0;
+}
+// **************** Shranjevanje & nalaganje nevronske mreze ****************
+
+int preveri_koncnico_datoteke(const char *dototeka_pot)
+{
+    const char *koncnica = strrchr(dototeka_pot, '.');
+    return strcmp(koncnica, ".nm");
+}
+
+int preberi_int(FILE *datoteka)
+{
+    char vrstica[50];
+    if (fgets(vrstica, 50, datoteka))
+    {
+        // Trim
+        while (vrstica[strlen(vrstica) - 1] == '\n')
+            vrstica[strlen(vrstica) - 1] = '\0';
+
+        return atoi(vrstica);
+    }
+    return 0;
+}
+
+float preberi_float(FILE *datoteka)
+{
+    char vrstica[50];
+    if (fgets(vrstica, 50, datoteka))
+    {
+        // Trim
+        while (vrstica[strlen(vrstica) - 1] == '\n')
+            vrstica[strlen(vrstica) - 1] = '\0';
+
+        return atof(vrstica);
+    }
+    return 0;
+}
+
+Nevronska_mreza *nevronska_mreza_inicializiraj_iz_datoteke(const char *dototeka_pot)
+{
+
+    if (strlen(dototeka_pot) == 0)
+        return NULL;
+
+    // 👀 Preverjanje končnice
+    if (preveri_koncnico_datoteke(dototeka_pot))
+    {
+        return NULL;
+    }
+
+    // Odpiranje datoteke 📂 v načinu branje
+    FILE *dat_nevronske_mreze = fopen(dototeka_pot, "r");
+    if (dat_nevronske_mreze == NULL)
+    {
+        return NULL;
+    }
+
+    Nevronska_mreza *nevronska_mreza = (Nevronska_mreza *)malloc(sizeof(Nevronska_mreza));
+    if (nevronska_mreza == NULL)
+    {
+        fclose(dat_nevronske_mreze);
+        return NULL;
+    }
+    nevronska_mreza->st_plasti = preberi_int(dat_nevronske_mreze);
+    nevronska_mreza->eta = preberi_float(dat_nevronske_mreze);
+    nevronska_mreza->alfa = preberi_float(dat_nevronske_mreze);
+
+    if (nevronska_mreza->st_plasti <= 0)
+    {
+        fclose(dat_nevronske_mreze);
+        free(nevronska_mreza);
+        return NULL;
+    }
+
+    // ⚙️ Rezervacija prostora za plasti
+    nevronska_mreza->plasti = (Plast *)malloc(sizeof(Plast) * nevronska_mreza->st_plasti);
+    if (nevronska_mreza->plasti == NULL)
+    {
+        fclose(dat_nevronske_mreze);
+        free(nevronska_mreza);
+        return NULL;
+    }
+
+    // Inicialiacije plasti
     for (size_t i = 0; i < nevronska_mreza->st_plasti; i++)
     {
+        nevronska_mreza->plasti[i].st_nevronov = preberi_int(dat_nevronske_mreze);
+
+        // Rezervacija prostora za nevrone ne plasti
+        nevronska_mreza->plasti[i].nevroni = (Nevron *)malloc(sizeof(Nevron) * nevronska_mreza->plasti[i].st_nevronov);
+        if (nevronska_mreza->plasti[i].nevroni == NULL)
+        {
+            nevronska_mreza_unici(nevronska_mreza);
+            fclose(dat_nevronske_mreze);
+            return NULL;
+        }
+
+        // Nastavljanje nevronov
         for (size_t j = 0; j < nevronska_mreza->plasti[i].st_nevronov; j++)
         {
-            free(nevronska_mreza->plasti[i].nevroni[j].utezi);
-            free(nevronska_mreza->plasti[i].nevroni[j].prejsnji_delta);
-        }
-        free(nevronska_mreza->plasti[i].nevroni);
-    }
-    free(nevronska_mreza->plasti);
+            nevronska_mreza->plasti[i].nevroni[j].st_utezi = preberi_int(dat_nevronske_mreze);
 
+            if (nevronska_mreza->plasti[i].nevroni[j].st_utezi > 0)
+            {
+                nevronska_mreza->plasti[i].nevroni[j].utezi = (float *)malloc(sizeof(float) * nevronska_mreza->plasti[i].nevroni[j].st_utezi);
+                nevronska_mreza->plasti[i].nevroni[j].prejsnji_delta = (float *)malloc(sizeof(float) * nevronska_mreza->plasti[i].nevroni[j].st_utezi);
+                if (NULL == nevronska_mreza->plasti[i].nevroni[j].utezi || NULL == nevronska_mreza->plasti[i].nevroni[j].prejsnji_delta)
+                {
+                    nevronska_mreza_unici(nevronska_mreza);
+                    fclose(dat_nevronske_mreze);
+                    return NULL;
+                }
+                for (size_t k = 0; k < nevronska_mreza->plasti[i].nevroni[j].st_utezi; k++)
+                {
+                    nevronska_mreza->plasti[i].nevroni[j].utezi[k] = preberi_float(dat_nevronske_mreze);
+                    nevronska_mreza->plasti[i].nevroni[j].prejsnji_delta[k] = preberi_float(dat_nevronske_mreze);
+                }
+            }
+            else
+            {
+                nevronska_mreza->plasti[i].nevroni[j].utezi = NULL;
+                nevronska_mreza->plasti[i].nevroni[j].prejsnji_delta = NULL;
+            }
+        }
+    }
+
+    fclose(dat_nevronske_mreze);
+    return nevronska_mreza;
+}
+
+int nevronska_mreza_shrani_v_datoteko(const Nevronska_mreza *nevronska_mreza, const char *dototeka_pot)
+{
+    if (strlen(dototeka_pot) == 0)
+        return -1;
+
+    // 👀 Preverjanje končnice
+    if (preveri_koncnico_datoteke(dototeka_pot))
+    {
+        return -1;
+    }
+
+    FILE *dat_nevronske_mreze = fopen(dototeka_pot, "w");
+    fprintf(dat_nevronske_mreze, "%lli\n%f\n%f\n", nevronska_mreza->st_plasti, nevronska_mreza->eta, nevronska_mreza->alfa);
+
+    if (nevronska_mreza->plasti == NULL) // Nekaj se je zalomilo
+    {
+        fclose(dat_nevronske_mreze);
+        remove(dototeka_pot);
+        return -1;
+    }
+
+    // Za vsako plast
+    for (size_t i = 0; i < nevronska_mreza->st_plasti; i++)
+    {
+        Plast *plast = &nevronska_mreza->plasti[i];
+        fprintf(dat_nevronske_mreze, "%lli\n", plast->st_nevronov);
+
+        if (plast->nevroni == NULL) // Nekaj se je zalomilo
+        {
+            fclose(dat_nevronske_mreze);
+            remove(dototeka_pot);
+            return -1;
+        }
+
+        // Za vsak nevron
+        for (size_t j = 0; j < plast->st_nevronov; j++)
+        {
+            Nevron *n = &plast->nevroni[j];
+            fprintf(dat_nevronske_mreze, "%lli\n", n->st_utezi);
+            if (0 < n->st_utezi)
+            {
+                if (NULL == n->prejsnji_delta || NULL == n->utezi)
+                {
+                    fclose(dat_nevronske_mreze);
+                    remove(dototeka_pot);
+                    return -1;
+                }
+                for (size_t k = 0; k < n->st_utezi; k++)
+                {
+                    fprintf(dat_nevronske_mreze, "%f\n", n->utezi[k]);
+                    fprintf(dat_nevronske_mreze, "%f\n", n->prejsnji_delta[k]);
+                }
+            }
+        }
+    }
+    fclose(dat_nevronske_mreze);
     return 0;
 }
 
 // **************** Izhod nevronske mreže ****************
+
 Nevronska_mreza_izhod nevronska_mreza_izhod_inicializiraj(const Nevronska_mreza *nevronska_mreza)
 {
     Nevronska_mreza_izhod izhod;
