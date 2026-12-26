@@ -78,6 +78,59 @@ nevronska_mreza_izhod_unici(&izhod);
 nevronska_mreza_unici(nevronska_mreza);
 #endif
 
+// * Shranjevanje nevronske mreže v datoteko
+#if 0
+#include <stdio.h>
+#include <stdlib.h>
+
+// Ustvarjanje opisovalca nevronske mreže
+unsigned int opisovalec_nm[] = {1, 3, 3, 1};
+
+// 🤓 Nastavljanje parametrov nm
+float eta = 0.3;
+float alfa = 0.5;
+
+// Inicializacija nevronske mreže
+Nevronska_mreza *nevronska_mreza = nevronska_mreza_inicializiraj(opisovalec_nm, 4, eta, alfa);
+
+if (nevronska_mreza == NULL) // Preverjanje inicializacije
+{
+    printf("Inicializacija nevronske mreže ni uspela\n");
+    return 0;
+}
+// Operacije z nevronsko mrezo
+
+// * 📁 Shranjevanje v datoteko
+const char *pot_do_datoteke = "nevronska_mreza.nm";
+if (0 == nevronska_mreza_shrani_v_datoteko(nevronska_mreza, pot_do_datoteke))
+{
+    // Shranjevanje je uspeno
+}
+
+// 🆓 Sprostitev virov
+nevronska_mreza_unici(nevronska_mreza);
+#endif
+
+// * Nalaganje nevronske mreža 🧠 id datoteke 📁
+#if 0
+#include <stdio.h>
+#include <stdlib.h>
+
+const char *pot_do_datoteke = "nevronska_mreza.nm";
+
+// Inicializacija nevronske mreže
+Nevronska_mreza *nevronska_mreza = nevronska_mreza_inicializiraj_iz_datoteke(pot_do_datoteke);
+
+if (nevronska_mreza == NULL) // Preverjanje inicializacije
+{
+    printf("Inicializacija nevronske mreže ni uspela\n");
+    return 0;
+}
+
+// 🆓 Sprostitev virov
+nevronska_mreza_unici(nevronska_mreza);
+#endif
+
 typedef struct Nevronska_mreza_izhod
 {
     size_t st_izhodov;
