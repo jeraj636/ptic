@@ -205,6 +205,15 @@ int nevronska_mreza_pozeni(const float *vhodi, unsigned int n, Nevronska_mreza *
 ! vrne -1, ko se nekaj zatakne
 */
 int nevronska_mreza_vzvratna_propaganda(Nevronska_mreza *nevronska_mreza, const Nevronska_mreza_izhod pricakovan_izhod);
+
+/*
+ * 🐋 Inicializira novo nevronsko mrežo, katere uteži nastavi na (a+b)/2
+@param a prva vhodna nevronska mreza
+@param b druga vhodna nevronska mreza
+! vrne NULL, ko se nekaj zatakne
+*/
+Nevronska_mreza *nevronska_mreza_povprecje(Nevronska_mreza *a, Nevronska_mreza *b);
+
 // Nevronska_mreza_izhod
 Nevronska_mreza_izhod nevronska_mreza_izhod_inicializiraj(const Nevronska_mreza *nevronska_mreza);
 

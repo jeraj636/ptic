@@ -44,8 +44,6 @@ int main(void)
 
     zemljevid_izpis_terminal(zemljevid, asci_prikaz);
 
-    printf("Konec programa 😵\n");
-
     // Nevronska mreža
     unsigned int opisovalec_nm[] = {1, 2, 3};
     Nevronska_mreza *nevronska_mreza = nevronska_mreza_inicializiraj(opisovalec_nm, 3, 0.0f, 0.0f);
@@ -56,4 +54,6 @@ int main(void)
     }
     // Čiščenje za sabo
     zemljevid_unici(zemljevid); // 🗺️
+
+    printf("Konec programa 😵\n");
 }

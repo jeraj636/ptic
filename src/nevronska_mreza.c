@@ -278,7 +278,107 @@ int nevronska_mreza_vzvratna_propaganda(Nevronska_mreza *nevronska_mreza, const 
 
     return 0;
 }
+int preveri_kompatibilnost(Nevronska_mreza *a, Nevronska_mreza *b)
+{
+    if (a->st_plasti != b->st_plasti)
+        return 1;
+    // Za vsako plast
+    for (size_t i = 0; i < a->st_plasti; i++)
+    {
+        Plast *pa = &a->plasti[i];
+        Plast *pb = &b->plasti[i];
+        if (pa->st_nevronov != pb->st_nevronov)
+            return 1;
 
+        // Za vsak nevron
+        for (size_t j = 0; j < pa->st_nevronov; j++)
+        {
+            Nevron *na = &pa->nevroni[j];
+            Nevron *nb = &pb->nevroni[j];
+            if (na->st_utezi != nb->st_utezi)
+                return 1;
+        }
+    }
+
+    return 0;
+}
+Nevronska_mreza *nevronska_mreza_povprecje(Nevronska_mreza *a, Nevronska_mreza *b)
+{
+    // 👀 preverjanje vhodnih prarametrov
+    if (a == NULL || b == NULL || 0 != preveri_kompatibilnost(a, b))
+        return NULL;
+
+    Nevronska_mreza *izhod = (Nevronska_mreza *)malloc(sizeof(Nevronska_mreza));
+    if (izhod == NULL)
+        return NULL;
+
+    // Nastavljanje parametrov
+    // ker je a->parameter === b->parameter
+    izhod->alfa = a->alfa;
+    izhod->eta = a->eta;
+    izhod->st_plasti = a->st_plasti;
+
+    // ⚙️ Rezervacija prostora za plasti
+    izhod->plasti = (Plast *)malloc(sizeof(Plast) * izhod->st_plasti);
+    if (NULL == izhod->plasti)
+    {
+        nevronska_mreza_unici(izhod);
+        return NULL;
+    }
+
+    // Za vsako plast
+    for (size_t i = 0; i < a->st_plasti; i++)
+    {
+        Plast *plast_a = &a->plasti[i];
+        Plast *plast_b = &b->plasti[i];
+
+        Plast *plast_izhod = &izhod->plasti[i];
+
+        // Nastavljanje parametrov 🐿️
+        plast_izhod->st_nevronov = plast_a->st_nevronov;
+
+        // ⚙️ Rezervacija prostora za nevrone
+        plast_izhod->nevroni = (Nevron *)malloc(sizeof(Nevron) * plast_izhod->st_nevronov);
+
+        if (plast_izhod->nevroni == NULL)
+        {
+            nevronska_mreza_unici(izhod);
+            return NULL;
+        }
+        // Za vsak nevron
+        for (size_t j = 0; j < plast_izhod->st_nevronov; j++)
+        {
+            Nevron *nevron_a = &plast_a->nevroni[j];
+            Nevron *nevron_b = &plast_b->nevroni[j];
+
+            Nevron *nevron_izhod = &plast_izhod->nevroni[j];
+
+            // Nastavljanje parametorv 😄
+            nevron_izhod->st_utezi = nevron_a->st_utezi;
+
+            // ⚙️ Rezervacija prostora
+            nevron_izhod->prejsnji_delta = (float *)malloc(sizeof(float) * nevron_izhod->st_utezi);
+            nevron_izhod->utezi = (float *)malloc(sizeof(float) * nevron_izhod->st_utezi);
+
+            // Ko se nekaj zatakne 😢
+            if (NULL == nevron_izhod->prejsnji_delta || NULL == nevron_izhod->utezi)
+            {
+                nevronska_mreza_unici(izhod);
+                return NULL;
+            }
+
+            // Za vsako utež
+            for (size_t k = 0; k < nevron_izhod->st_utezi; k++)
+            {
+                // Popvrečenje a in b
+                nevron_izhod->utezi[k] = (nevron_a->utezi[k] + nevron_b->utezi[k]) / 2.0;
+                nevron_izhod->prejsnji_delta[k] = (nevron_a->prejsnji_delta[k] + nevron_b->prejsnji_delta[k]) / 2.0;
+            }
+        }
+    }
+
+    return izhod;
+}
 int nevronska_mreza_unici(Nevronska_mreza *nevronska_mreza)
 {
     if (nevronska_mreza == NULL)
