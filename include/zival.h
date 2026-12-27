@@ -59,7 +59,6 @@ typedef struct Zival_vidna_zaznava
 */
 typedef struct Zival_vid
 {
-    vec2 smer_pogleda;
     Zival_vidna_zaznava zaznave[16];
 } Zival_vid;
 
@@ -71,9 +70,8 @@ typedef struct Zival_vid
 */
 typedef struct Zival_fizika
 {
-    vec2 smer_premikanja;
     vec2 pozicija;
-};
+} Zival_fizika;
 
 /*
 * Splošna struktura živali 🐄
@@ -86,7 +84,7 @@ typedef struct Zival
 {
     // Se nanasa na podatke o vrsti
     const Zival_vrsta *vrsta;
-
+    vec2 smer;
     // Se nanasa na stanje posameznega osebka
     Zival_psihologija psihologija;
     Zival_fizika fizika;
@@ -102,14 +100,35 @@ typedef struct Zival
 */
 typedef struct Zival_mozne_akcije
 {
-    vec2 smer_gibanja;
-    vec2 smer_gledanja;
+    vec2 smer;
     float hitrost_gibanja;
     float hranjenje;
     float premikanje;
     float pocivaje;
     float seksanje;
-};
+} Zival_mozne_akcije;
+
+/*
+* Ustvari zival z nakljucno nevronsko mrezo
+@param vrsta, kazalec, do strukture, ki opisuje zivalsko vrsto
+! vnre NULL, ko se kaj zatakne
+*/
+Zival *zival_inicializiraj_nakljucno(const Zival_vrsta *vrsta, vec2 pozicija);
+
+/*
+* Ustvari zival z nevronsko mrežo 🧠 naloženo iz datoteke
+@param vrsta, kazalec, do strukture, ki opisuje zivalsko vrsto
+@param pot_do_nevronske_mreze, pot do .nm datoteke, ki vsebuje nevronsko mrezo
+! vnre NULL, ko se kaj zatakne
+*/
+Zival *zival_inicializiraj_iz_daoteke(const Zival_vrsta *vrsta, const char *pot_do_nevronske_mreze, vec2 pozicija);
+
+/*
+* 🆓 Sprosti pomnilnik živali
+@param zival, kazalec, do strukture, ki je za sprostiti
+! vrne -1, ko se nekaj zatakne
+*/
+int zival_unici(Zival *zival);
 
 /*
  * Iz podatkov, ki so v zival in v zemljevidu, se požene nevronsko mrežo

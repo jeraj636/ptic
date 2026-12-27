@@ -29,12 +29,12 @@ void test_at(void)
     // Lahko testiram at
 
     // * Test 1
-    if (zemljevid->vsebina[0] != at(zemljevid, inicializiraj(0, 0)))
+    if (zemljevid->vsebina[0] != at(zemljevid, vec2_inicializiraj(0, 0)))
     {
         assert(0);
     }
     // * Test 2
-    if (zemljevid->vsebina[zemljevid->sirina * zemljevid->visina - 1] != at(zemljevid, inicializiraj(999.0, 999.0)))
+    if (zemljevid->vsebina[zemljevid->sirina * zemljevid->visina - 1] != at(zemljevid, vec2_inicializiraj(999.0, 999.0)))
     {
         assert(0);
     }

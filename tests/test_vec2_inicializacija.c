@@ -5,9 +5,9 @@
 
 void test_inicializacija(void)
 {
-    vec2 v = inicializiraj(0.0f, 0.0f);
-    vec2 v1 = inicializiraj(-0.0f, 0.0f);
-    vec2 v2 = inicializiraj(-1.0, 1.0);
+    vec2 v = vec2_inicializiraj(0.0f, 0.0f);
+    vec2 v1 = vec2_inicializiraj(-0.0f, 0.0f);
+    vec2 v2 = vec2_inicializiraj(-1.0, 1.0);
 
     if (0.0 != v.x || 0.0 != v.y)
         assert(0);
