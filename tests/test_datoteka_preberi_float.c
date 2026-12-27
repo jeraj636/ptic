@@ -3,8 +3,7 @@
 #include <stdio.h>
 #include <math.h>
 
-float preberi_float(FILE *datoteka);
-#include "nevronska_mreza.h"
+#include "datoteka.h"
 
 #define EPS 1e-5f
 

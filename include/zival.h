@@ -4,7 +4,7 @@
 #include "vec2.h"
 #include "nevronska_mreza.h"
 #include "zemljevid.h"
-
+#include "zival_vrsta.h"
 /*
 * Struktura hrani podatke, ki jih žival občuti
 @param zeja [0, 1] 💦 1 - zelo žejna 0 - ni žejna
@@ -23,34 +23,6 @@ typedef struct Zival_psihologija
     float strah;
     float pohota;
 } Zival_psihologija;
-/*
- * Vse možne živalske vrste v simulatorju
-
-*/
-typedef enum Zival_tip_vrsta
-{
-    ZIVAL_TIP_VRSTA_KOKOS,
-    ZIVAL_TIP_VRSTA_LISICA,
-
-    ZIVAL_ST_VRST_ZIVALI
-} Zival_tip_zivali;
-
-/*
- * Struktura, ki opisuje podatke o določeni živalski vrsti
-
-*/
-typedef struct Zival_vrsta
-{
-    Zival_tip_vrsta vrsta;
-
-    float max_hitrost;
-    float max_moc;
-
-    float doseg_vida;
-    float fow;
-
-    float poraba_energije;
-};
 
 /*
  * Možne vidne zaznave živali (AKA kaj lahko žival vidi)
@@ -78,8 +50,7 @@ typedef enum Zival_tip_objekta
 typedef struct Zival_vidna_zaznava
 {
     vec2 smer;
-    float razdalja;
-    Zival_tip_objekta tip_objekta;
+    float razdalja[ZIVAL_ST_TIP_OBJEKTOV];
 } Zival_vidna_zaznava;
 
 /*
@@ -102,7 +73,6 @@ typedef struct Zival_fizika
 {
     vec2 smer_premikanja;
     vec2 pozicija;
-    float max_moc;
 };
 
 /*
@@ -115,15 +85,14 @@ typedef struct Zival_fizika
 typedef struct Zival
 {
     // Se nanasa na podatke o vrsti
-    Zival_vrsta *vrsta;
+    const Zival_vrsta *vrsta;
 
     // Se nanasa na stanje posameznega osebka
     Zival_psihologija psihologija;
     Zival_fizika fizika;
     Zival_vid vid;
-    Zival_vrsta vrsta;
 
-    // Nevronska mreza kokosi
+    // Nevronska mreza agenta 🧠
     Nevronska_mreza *mozgani;
 } Zival;
 
@@ -131,11 +100,11 @@ typedef struct Zival
 * Struktura, ki hrani izhode nevronske mreže
 
 */
-typedef struct zival_akcije
+typedef struct Zival_mozne_akcije
 {
     vec2 smer_gibanja;
     vec2 smer_gledanja;
-    float moc_gibanja;
+    float hitrost_gibanja;
     float hranjenje;
     float premikanje;
     float pocivaje;
@@ -144,8 +113,8 @@ typedef struct zival_akcije
 
 /*
  * Iz podatkov, ki so v zival in v zemljevidu, se požene nevronsko mrežo
- * Vrne se struktura zival_akcije
-@param out struktura zival_akcije (izhod nevronske mreže)
+ * Vrne se struktura zival_mozne_akcije
+@param out struktura zival_mozne_akcije (izhod nevronske mreže)
 @param zival struktura zivali (podatki, o živali in njeni možgani) 🧠
 @param zemljevid prostor v katerem se živali gibljejo 🗺️
 @param vse_zivali seznam vseh živali 🗒️
@@ -153,15 +122,15 @@ typedef struct zival_akcije
 
 */
 // TODO
-int zival_pomisli(zival_akcije *out, const Zival *zival, const Zemljevid *zemljevid, const Zival vse_zivali[], int n);
+int zival_pomisli(Zival_mozne_akcije *out, const Zival *zival, const Zemljevid *zemljevid, const Zival vse_zivali[], int n);
 
 /*
- * Glede na zival_akcije izvrži možne akcije, spreminja notranje stanje živali
+ * Glede na zival_mozne_akcije izvrži možne akcije, spreminja notranje stanje živali
 @param zival zival na kateri izvršimo akcijo 🏃
 @param akcije izhod možganov (nevronske mreže) 🧠
 
 */
 // TODO
-int zival_naredi_akcijo(Zival *zival, const zival_akcije *akcije);
+int zival_naredi_akcijo(Zival *zival, const Zival_mozne_akcije *akcije);
 
 #endif

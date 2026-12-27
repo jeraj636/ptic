@@ -2,8 +2,7 @@
 
 #include <stdio.h>
 
-int preberi_int(FILE *datoteka);
-#include "nevronska_mreza.h"
+#include "datoteka.h"
 
 void test_preberi_int(void)
 {

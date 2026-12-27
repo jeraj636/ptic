@@ -5,6 +5,10 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "datoteka.h"
+
+#define ZELJENA_KONCNICA ".nm"
+
 // **************** Prenosne funkcije ****************
 
 float prenosna_funkcija(float x)
@@ -407,40 +411,6 @@ int nevronska_mreza_unici(Nevronska_mreza *nevronska_mreza)
 }
 // **************** Shranjevanje & nalaganje nevronske mreze ****************
 
-int preveri_koncnico_datoteke(const char *dototeka_pot)
-{
-    const char *koncnica = strrchr(dototeka_pot, '.');
-    return strcmp(koncnica, ".nm");
-}
-
-int preberi_int(FILE *datoteka)
-{
-    char vrstica[50];
-    if (fgets(vrstica, 50, datoteka))
-    {
-        // Trim
-        while (vrstica[strlen(vrstica) - 1] == '\n')
-            vrstica[strlen(vrstica) - 1] = '\0';
-
-        return atoi(vrstica);
-    }
-    return 0;
-}
-
-float preberi_float(FILE *datoteka)
-{
-    char vrstica[50];
-    if (fgets(vrstica, 50, datoteka))
-    {
-        // Trim
-        while (vrstica[strlen(vrstica) - 1] == '\n')
-            vrstica[strlen(vrstica) - 1] = '\0';
-
-        return atof(vrstica);
-    }
-    return 0;
-}
-
 Nevronska_mreza *nevronska_mreza_inicializiraj_iz_datoteke(const char *dototeka_pot)
 {
 
@@ -448,7 +418,7 @@ Nevronska_mreza *nevronska_mreza_inicializiraj_iz_datoteke(const char *dototeka_
         return NULL;
 
     // 👀 Preverjanje končnice
-    if (preveri_koncnico_datoteke(dototeka_pot))
+    if (preveri_koncnico_datoteke(dototeka_pot, ZELJENA_KONCNICA))
     {
         return NULL;
     }
@@ -539,7 +509,7 @@ int nevronska_mreza_shrani_v_datoteko(const Nevronska_mreza *nevronska_mreza, co
         return -1;
 
     // 👀 Preverjanje končnice
-    if (preveri_koncnico_datoteke(dototeka_pot))
+    if (preveri_koncnico_datoteke(dototeka_pot, ZELJENA_KONCNICA))
     {
         return -1;
     }
