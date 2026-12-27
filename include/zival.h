@@ -5,6 +5,7 @@
 #include "nevronska_mreza.h"
 #include "zemljevid.h"
 #include "zival_vrsta.h"
+#include "scena.h"
 /*
 * Struktura hrani podatke, ki jih žival občuti
 @param zeja [0, 1] 💦 1 - zelo žejna 0 - ni žejna
@@ -30,12 +31,12 @@ typedef struct Zival_psihologija
 */
 typedef enum Zival_tip_objekta
 {
-    ZIVAL_OBJEKT_NIC,
     ZIVAL_OBJEKT_LISICA,
     ZIVAL_OBJEKT_KOKOS,
     ZIVAL_OBJEKT_TRAVA,
     ZIVAL_OBJEKT_VODA,
     ZIVAL_OBJEKT_OVIRA,
+    ZIVAL_OBJEKT_ZATOCISCE,
 
     ZIVAL_ST_TIP_OBJEKTOV
 } Zival_tip_objekta;
@@ -130,6 +131,9 @@ Zival *zival_inicializiraj_iz_daoteke(const Zival_vrsta *vrsta, const char *pot_
 */
 int zival_unici(Zival *zival);
 
+typedef struct Scena Scena;
+void zival_poglej(Zival *zival, const Scena *scena);
+
 /*
  * Iz podatkov, ki so v zival in v zemljevidu, se požene nevronsko mrežo
  * Vrne se struktura zival_mozne_akcije
@@ -141,7 +145,7 @@ int zival_unici(Zival *zival);
 
 */
 // TODO
-int zival_pomisli(Zival_mozne_akcije *out, const Zival *zival, const Zemljevid *zemljevid, const Zival vse_zivali[], int n);
+int zival_pomisli(Zival_mozne_akcije *out, const Zival *zival);
 
 /*
  * Glede na zival_mozne_akcije izvrži možne akcije, spreminja notranje stanje živali
@@ -150,6 +154,11 @@ int zival_pomisli(Zival_mozne_akcije *out, const Zival *zival, const Zemljevid *
 
 */
 // TODO
-int zival_naredi_akcijo(Zival *zival, const Zival_mozne_akcije *akcije);
+int zival_naredi_akcijo(Zival *zival, const Zival_mozne_akcije *akcije, Scena *scena);
 
+/*
+! Vrne 0 ko je žival ŽIVA 💓
+! Vrne != 0 koe je žival mrtva 😵
+*/
+int zival_ali_si_se_ziva(Zival *zival);
 #endif

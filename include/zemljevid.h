@@ -148,6 +148,6 @@ int zemljevid_unici(Zemljevid *zemljevid);
 @param pozicijo - (uporabna) pozicija
 ! vrne ZEMLJEVID_TIP_NAPAKA, ko je izven območja
 */
-Tip_povrsja at(const Zemljevid *zemljevid, vec2 pozicija);
+Tip_povrsja zemljevid_at(const Zemljevid *zemljevid, vec2 pozicija);
 
 #endif

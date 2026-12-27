@@ -171,7 +171,7 @@ int zemljevid_unici(Zemljevid *zemljevid)
     return 0;
 }
 
-Tip_povrsja at(const Zemljevid *zemljevid, vec2 pozicija)
+Tip_povrsja zemljevid_at(const Zemljevid *zemljevid, vec2 pozicija)
 {
     if (pozicija.x < 0 || pozicija.y < 0 || pozicija.x > zemljevid->uporabna_sirina || pozicija.y > zemljevid->uporabna_visina)
         return ZEMLJEVID_TIP_NAPAKA;
