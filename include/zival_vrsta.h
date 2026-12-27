@@ -19,7 +19,17 @@ fow // float (rad)
  * PRIMER(i) UPORABE 🗺️
  * ============================================================
  */
-// TODO
+#if 0
+
+const char *ime_dat = "test.zival";
+
+// Branje iz datoteke
+Zival_vrsta *vrsta = zival_vrsta_inicializiraj("neki.ttttt");
+
+// Sproščanje pomnilnika
+zival_vrsta_unici(vrsta);
+
+#endif
 
 /*
 * Podatki, ki opisujejo vid vrste
